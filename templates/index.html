@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ACCESS AI accessible assistive technology prototype">
+  <title>ACCESS AI | Assistive Technology</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><div><strong>ACCESS AI</strong><small>Assistive technology prototype</small></div></div>
+    <div class="top-actions">
+      <button class="secondary" id="contrastBtn" type="button" aria-pressed="false">High contrast</button>
+      <button class="secondary" id="textBtn" type="button">A+ Text size</button>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">INCLUSIVE TECHNOLOGY • ROUND 2 PROTOTYPE</p><h1>Technology that makes access easier.</h1>
+      <p class="lead">A single place for voice, communication, visual checks and assistive-device simulations.</p></div>
+      <div class="status-pill"><span></span> Prototype running</div>
+    </section>
+    <section class="quick-grid" aria-label="Accessibility tools">
+      <article class="panel">
+        <div class="panel-icon">🎙️</div><h2>Voice assistant</h2>
+        <p>Speak a command using your browser, or type a message and hear it read aloud.</p>
+        <button id="listenBtn" type="button">Start listening</button>
+        <p id="voiceStatus" class="status" role="status">Voice recognition availability depends on your browser.</p>
+        <label for="voiceText">Text to speak</label>
+        <textarea id="voiceText" rows="2" placeholder="Type something to hear it spoken..."></textarea>
+        <button class="secondary" id="speakBtn" type="button">Read text aloud</button>
+      </article>
+      <article class="panel">
+        <div class="panel-icon">🖼️</div><h2>Visual assistance</h2>
+        <p>Inspect an image file offline. This demo reports image properties, not scene meaning.</p>
+        <label for="imageInput">Choose an image</label>
+        <input id="imageInput" type="file" accept="image/*">
+        <button id="analyzeBtn" type="button">Check image</button>
+        <p id="visionResult" class="result" role="status">Your image report will appear here.</p>
+      </article>
+      <article class="panel">
+        <div class="panel-icon">💬</div><h2>Communication board</h2>
+        <p>Choose a phrase to display and read aloud. Useful as a simple AAC-style demo.</p>
+        <div id="phraseList" class="phrase-list"><p>Loading phrases…</p></div>
+        <p id="selectedPhrase" class="result" aria-live="polite">Select a phrase.</p>
+      </article>
+      <article class="panel">
+        <div class="panel-icon">🆘</div><h2>Emergency SOS demo</h2>
+        <p>Create a local demonstration alert. This does not call emergency services.</p>
+        <label for="sosMessage">Message</label>
+        <input id="sosMessage" value="I need assistance.">
+        <button class="danger" id="sosBtn" type="button">Create demo SOS</button>
+        <p id="sosResult" class="result" role="status">No alert created.</p>
+      </article>
+      <article class="panel">
+        <div class="panel-icon">📟</div><h2>IoT device simulator</h2>
+        <p>Simulate an ESP32 assistive device status and simple outputs.</p>
+        <div id="deviceStatus" class="device-box">Loading device…</div>
+        <div class="button-row"><button class="secondary" id="vibrateBtn" type="button">Toggle vibration</button><button class="secondary" id="deviceSosBtn" type="button">Toggle device SOS</button></div>
+      </article>
+      <article class="panel">
+        <div class="panel-icon">🧾</div><h2>Recent activity</h2>
+        <p>Recent local demo actions saved in SQLite on this computer.</p>
+        <button class="secondary" id="refreshEvents" type="button">Refresh activity</button>
+        <ul id="eventsList" class="events"><li>No activity loaded.</li></ul>
+      </article>
+    </section>
+    <section class="notice"><strong>Prototype transparency:</strong> Voice features use browser speech APIs when supported. Image inspection is local metadata analysis. SOS and IoT are simulations. No real emergency message or hardware command is sent.</section>
+  </main>
+  <footer>ACCESS AI • Built as a working hackathon prototype</footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
