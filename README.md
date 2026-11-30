@@ -79,25 +79,3 @@ Replace `YOUR-USERNAME` with your GitHub username. Never commit `.env`, password
 | GET/POST | `/api/device` | Read/update simulated device |
 | GET | `/api/events` | Read recent local activity |
 
-## Suggested 3-minute demo
-
-1. Introduce the accessibility problem and ACCESS AI.
-2. Demonstrate high contrast and larger text.
-3. Use text-to-speech and, if supported, speech recognition.
-4. Select a communication phrase and have it spoken.
-5. Upload a picture and explain the current offline image-inspection limitation.
-6. Trigger the clearly labelled SOS demo.
-7. Toggle the simulated IoT vibration/SOS outputs.
-8. Show the activity log and mention Docker/GitHub reproducibility.
-
-## Current limitations and next steps
-
-- Add an opt-in vision-language model integration for genuine image descriptions.
-- Add multilingual speech settings and test with assistive-technology users.
-- Connect a real ESP32 over an authenticated local/BLE/Wi-Fi protocol.
-- Implement consent-based emergency contacts, location sharing and reliable delivery only after safety, privacy and legal review.
-- Add automated tests and deploy to a public HTTPS host.
-
-## Accessibility and safety
-
-This is a student prototype, not a certified assistive or emergency-response product. Do not rely on its SOS simulation for real emergencies. Browser speech support varies by browser, operating system, language and network.
